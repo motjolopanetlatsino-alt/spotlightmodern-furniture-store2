@@ -1,0 +1,1399 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="description" content="Discover modern, comfortable furniture for every room. Shop sofas, beds, dining sets, wardrobes, study desks and home storage at Modern Furniture.">
+<meta name="keywords" content="modern furniture, sofas, beds, dining tables, wardrobes, study desks, storage, home furniture">
+<meta name="author" content="Spotlight (Khanare)">
+<meta name="creator" content="Spotlight (Khanare)">
+<meta name="theme-color" content="#ffffff">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Modern Furniture | Stylish Furniture for Your Home">
+<meta property="og:description" content="Discover modern, comfortable and durable furniture for every space.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200">
+<meta property="og:url" content="https://your-username.github.io/modern-furniture-store/">
+
+<link rel="canonical" href="https://your-username.github.io/modern-furniture-store/">
+
+<title>Modern Furniture | Stylish Furniture for Your Home</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+:root {
+  --purple: #7653d6;
+  --purple-dark: #5636b0;
+  --ink: #24232a;
+  --muted: #777681;
+  --surface: #f7f6f9;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+}
+
+.category-section,
+.products-section {
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.category-card {
+  background: #fff;
+  border: 1px solid #eeeaf4;
+  border-radius: 15px;
+  padding: 12px;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(40, 20, 80, .1);
+}
+
+.category-card.active {
+  border: 2px solid var(--purple);
+  box-shadow: 0 5px 20px rgba(118, 83, 214, .12);
+}
+
+.category-card img {
+  width: 100%;
+  height: 175px;
+  display: block;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #eee;
+}
+
+.category-card span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  font-weight: 800;
+}
+
+.category-card span small {
+  color: #999;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.furniture-product {
+  border: 1px solid #eee;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  transition: .25s;
+}
+
+.furniture-product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(30, 20, 50, .09);
+}
+
+.furniture-product .product-image {
+  height: 250px;
+  position: relative;
+  background: #f1f0ed;
+  overflow: hidden;
+}
+
+.furniture-product .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s;
+}
+
+.furniture-product:hover .product-image img {
+  transform: scale(1.04);
+}
+
+.product-category-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(255,255,255,.94);
+  padding: 5px 10px;
+  border-radius: 30px;
+  font-size: .72rem;
+  font-weight: 800;
+}
+
+.product-details {
+  padding: 17px;
+}
+
+.product-details h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.product-description {
+  color: var(--muted);
+  font-size: .84rem;
+  min-height: 38px;
+}
+
+.product-price {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--purple);
+}
+
+.product-old-price {
+  color: #999;
+  font-size: .85rem;
+  text-decoration: line-through;
+  margin-left: 6px;
+}
+
+.product-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.product-actions .btn {
+  flex: 1;
+  font-size: .82rem;
+  border-radius: 9px;
+}
+
+.btn-purple {
+  background: var(--purple);
+  color: #fff;
+  border: none;
+}
+
+.btn-purple:hover {
+  background: var(--purple-dark);
+  color: #fff;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 50px 15px;
+  color: var(--muted);
+}
+
+.empty-state i {
+  display: block;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  color: #bbb;
+}
+
+.cart-product-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-product-row img {
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.cart-product-info {
+  flex: 1;
+}
+
+.cart-product-info h6 {
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.cart-quantity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-quantity button {
+  border: 1px solid #ddd;
+  background: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+}
+
+.cart-remove {
+  border: none;
+  background: none;
+  color: #dc3545;
+}
+
+.spotlight-credit {
+  text-align: center;
+  padding-top: 25px;
+  margin-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.15);
+}
+
+.spotlight-intro {
+  font-size: .72rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  opacity: .65;
+  margin-bottom: 12px;
+}
+
+.spotlight-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: .1em;
+}
+
+.spotlight-brand > i {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #d7c5ff;
+  color: #38236c;
+}
+
+.spotlight-khanare {
+  color: #c7adff;
+}
+
+.spotlight-tagline {
+  margin-top: 8px;
+  font-size: .65rem;
+  letter-spacing: .1em;
+  opacity: .6;
+}
+
+.image-fallback {
+  background: #f0eeee;
+  color: #777;
+}
+
+@media(max-width:991px) {
+  .category-grid,
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media(max-width:767px) {
+  .category-grid,
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .category-card img {
+    height: 130px;
+  }
+
+  .furniture-product .product-image {
+    height: 180px;
+  }
+
+  .product-details {
+    padding: 12px;
+  }
+
+  .product-details h3 {
+    font-size: .9rem;
+  }
+
+  .product-description {
+    font-size: .78rem;
+  }
+}
+
+@media(max-width:400px) {
+  .category-card img {
+    height: 110px;
+  }
+
+  .furniture-product .product-image {
+    height: 150px;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+
+<a class="navbar-brand" href="#home">
+<span class="brand-mark">
+<i class="fa-solid fa-couch"></i>
+</span>
+Furniture<span class="brand-dot">.</span>
+</a>
+
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#mainNav"
+aria-controls="mainNav" aria-expanded="false"
+aria-label="Toggle navigation">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="mainNav">
+
+<ul class="navbar-nav mx-auto">
+<li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#products">Shop</a></li>
+<li class="nav-item"><a class="nav-link" href="#categories">Collections</a></li>
+<li class="nav-item"><a class="nav-link" href="#benefits">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#footer">Contact</a></li>
+</ul>
+
+<form class="nav-search" id="searchForm" role="search">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input id="searchInput" type="search"
+placeholder="Search furniture..."
+aria-label="Search furniture">
+</form>
+
+<div class="nav-icons">
+
+<button type="button" aria-label="Account"
+data-bs-toggle="modal" data-bs-target="#accountModal">
+<i class="fa-regular fa-user"></i>
+</button>
+
+<button type="button" aria-label="Shopping cart" id="cartOpen">
+<i class="fa-solid fa-cart-shopping"></i>
+<span id="cartBadge">0</span>
+</button>
+
+</div>
+
+</div>
+</div>
+</nav>
+</header>
+
+<main id="home">
+
+<!-- HERO -->
+<section class="hero container">
+
+<div class="hero-copy">
+<span class="eyebrow">MODERN FURNITURE</span>
+
+<h1>Stylish Furniture<br>for Your <em>Home</em></h1>
+
+<p>Discover modern, comfortable and durable furniture for every space.</p>
+
+<a class="btn btn-purple" href="#products">
+Shop Now <i class="fa-solid fa-arrow-right ms-2"></i>
+</a>
+
+<div class="hero-note">
+<span><i class="fa-solid fa-check"></i></span>
+Thoughtful design. Everyday comfort.
+</div>
+</div>
+
+<div class="hero-image-wrap">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&auto=format&fit=crop&q=88"
+alt="Elegant modern living room"
+loading="eager">
+</div>
+
+</section>
+
+<!-- CATEGORIES -->
+<section class="container category-section" id="categories">
+
+<div class="section-title">
+<div>
+<span class="eyebrow">FIND YOUR STYLE</span>
+<h2>Shop by Category</h2>
+</div>
+<a href="#products" id="exploreAll">
+Explore all <i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+
+<div class="category-grid">
+
+<button class="category-card active" type="button" data-category="All">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500&auto=format&fit=crop&q=80" alt="All furniture" loading="lazy">
+<span>All Furniture <small>18 products</small></span>
+</button>
+
+<button class="category-card" type="button" data-category="Sofas">
+<img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&auto=format&fit=crop&q=80" alt="Sofas" loading="lazy">
+<span>Sofas <small>3 products</small></span>
+</button>
+
+<button class="category-card" type="button" data-category="Beds">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500&auto=format&fit=crop&q=80" alt="Beds" loading="lazy">
+<span>Beds <small>3 products</small></span>
+</button>
+
+<button class="category-card" type="button" data-category="Dining">
+<img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=500&auto=format&fit=crop&q=80" alt="Dining furniture" loading="lazy">
+<span>Dining <small>3 products</small></span>
+</button>
+
+<button class="category-card" type="button" data-category="Wardrobes">
+<img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=500&auto=format&fit=crop&q=80" alt="Wardrobes" loading="lazy">
+<span>Wardrobes <small>3 products</small></span>
+</button>
+
+<button class="category-card" type="button" data-category="Study">
+<img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=500&auto=format&fit=crop&q=80" alt="Study furniture" loading="lazy">
+<span>Study <small>3 products</small></span>
+</button>
+
+<button class="category-card" type="button" data-category="Storage">
+<img src="https://images.unsplash.com/photo-1593085260707-5377ba37f868?w=500&auto=format&fit=crop&q=80" alt="Storage furniture" loading="lazy">
+<span>Storage <small>3 products</small></span>
+</button>
+
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="container products-section" id="products">
+
+<div class="section-title">
+<div>
+<span class="eyebrow">HANDPICKED FOR YOU</span>
+<h2 id="productHeading">Featured Products</h2>
+</div>
+
+<button class="plain-link" id="showAll" type="button">
+View All <i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+
+<div class="product-grid" id="productGrid"></div>
+
+<div class="empty-state d-none" id="emptyState">
+<i class="fa-solid fa-couch"></i>
+<h4>No products found</h4>
+<p>Try another search or choose a different category.</p>
+<button class="btn btn-purple" id="resetFilters">View All Products</button>
+</div>
+
+</section>
+
+<!-- BENEFITS -->
+<section class="container benefits" id="benefits">
+
+<div class="benefit">
+<i class="fa-solid fa-truck-fast"></i>
+<div><b>Free Delivery</b><span>On orders above M9,999</span></div>
+</div>
+
+<div class="benefit">
+<i class="fa-solid fa-shield-halved"></i>
+<div><b>Secure Payment</b><span>Safe & secure shopping</span></div>
+</div>
+
+<div class="benefit">
+<i class="fa-solid fa-arrows-rotate"></i>
+<div><b>Easy Returns</b><span>Within 7 days</span></div>
+</div>
+
+<div class="benefit">
+<i class="fa-solid fa-headset"></i>
+<div><b>Customer Support</b><span>Always here to help</span></div>
+</div>
+
+</section>
+
+<!-- SALE -->
+<section class="container sale-banner" id="offers">
+
+<div class="sale-copy">
+<span>LIMITED TIME OFFER</span>
+<h2>Up to 40% Off</h2>
+<p>On selected furniture.</p>
+<a href="#products" class="btn btn-light btn-sm">
+Shop the Sale <i class="fa-solid fa-arrow-right ms-1"></i>
+</a>
+</div>
+
+<img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&auto=format&fit=crop&q=85"
+alt="Stylish furniture sale" loading="lazy">
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer" id="footer">
+
+<div class="container footer-grid">
+
+<div class="footer-brand">
+<a class="navbar-brand" href="#home">
+<i class="fa-solid fa-couch"></i>
+Furniture<span class="brand-dot">.</span>
+</a>
+<p>Quality furniture for a modern and comfortable home.</p>
+</div>
+
+<div class="footer-column">
+<h3>Quick Links</h3>
+<a href="#home">Home</a>
+<a href="#products">Shop</a>
+<a href="#categories">Collections</a>
+<a href="#benefits">About Us</a>
+</div>
+
+<div class="footer-column">
+<h3>Follow Us</h3>
+<div class="socials">
+<a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+<a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+<a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+<a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+</div>
+</div>
+
+</div>
+
+<div class="container copyright">
+
+<p class="copyright-text">
+© <span id="year"></span> Modern Furniture. All rights reserved.
+</p>
+
+<div class="spotlight-credit">
+
+<p class="spotlight-intro">Website designed & developed by</p>
+
+<a href="#home" class="spotlight-brand">
+<i class="fa-solid fa-lightbulb"></i>
+<span>SPOTLIGHT <span class="spotlight-khanare">(KHANARE)</span></span>
+</a>
+
+<p class="spotlight-tagline">
+Creative Digital Solutions · Web Development · Design
+</p>
+
+</div>
+</div>
+
+</footer>
+
+<!-- CART MODAL -->
+<div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartTitle" aria-hidden="true">
+
+<div class="modal-dialog modal-dialog-centered modal-lg">
+<div class="modal-content">
+
+<div class="modal-header">
+<div>
+<h2 class="modal-title fs-5" id="cartTitle">Your Shopping Cart</h2>
+<small class="text-muted" id="cartCountText">0 items</small>
+</div>
+
+<button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+<div class="modal-body">
+<div id="cartRows"></div>
+</div>
+
+<div class="modal-footer justify-content-between flex-wrap">
+<strong id="cartTotal">Total: M0</strong>
+<button class="btn btn-purple" id="whatsappCheckout">
+Enquire on WhatsApp <i class="fa-brands fa-whatsapp ms-1"></i>
+</button>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- ACCOUNT MODAL -->
+<div class="modal fade" id="accountModal" tabindex="-1" aria-labelledby="accountTitle" aria-hidden="true">
+
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content">
+
+<div class="modal-header">
+<h2 class="modal-title fs-5" id="accountTitle">Welcome to Furniture</h2>
+<button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+<div class="modal-body">
+<p>Customer accounts, registration, sign-in and order history can be connected to your backend service.</p>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+<div class="toast" id="appToast" role="status">
+<div class="toast-body" id="toastMessage">Added to cart</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+"use strict";
+
+/* ============================================================
+   MODERN FURNITURE STORE
+   Complete built-in product catalogue
+   ============================================================ */
+
+/* Configure your WhatsApp number here.
+   International format without + or spaces.
+   Example for Lesotho: 266XXXXXXXX
+*/
+const STORE_WHATSAPP = "";
+
+/* ============================================================
+   PRODUCT CATALOGUE
+   Each category contains 3 products minimum.
+   ============================================================ */
+
+const products = [
+
+/* SOFAS */
+{
+id:1,
+name:"Modern 3-Seater Sofa",
+category:"Sofas",
+price:8999,
+oldPrice:10999,
+description:"Comfortable contemporary sofa for your living room.",
+image:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&auto=format&fit=crop&q=85"
+},
+{
+id:2,
+name:"Luxury Velvet Sofa",
+category:"Sofas",
+price:12499,
+oldPrice:14999,
+description:"Elegant velvet upholstery with soft cushions.",
+image:"https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=900&auto=format&fit=crop&q=85"
+},
+{
+id:3,
+name:"L-Shape Corner Sofa",
+category:"Sofas",
+price:15999,
+oldPrice:18999,
+description:"Spacious sectional seating for family relaxation.",
+image:"https://images.unsplash.com/photo-1567016432779-094069958ea5?w=900&auto=format&fit=crop&q=85"
+},
+
+/* BEDS */
+{
+id:4,
+name:"Queen Size Upholstered Bed",
+category:"Beds",
+price:10999,
+oldPrice:12999,
+description:"Stylish upholstered bed with a comfortable headboard.",
+image:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900&auto=format&fit=crop&q=85"
+},
+{
+id:5,
+name:"King Size Platform Bed",
+category:"Beds",
+price:14999,
+oldPrice:17999,
+description:"Modern king bed with a clean minimalist design.",
+image:"https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=900&auto=format&fit=crop&q=85"
+},
+{
+id:6,
+name:"Wooden Double Bed",
+category:"Beds",
+price:7999,
+oldPrice:9499,
+description:"Classic wooden frame with a warm natural finish.",
+image:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900&auto=format&fit=crop&q=85"
+},
+
+/* DINING */
+{
+id:7,
+name:"6-Seater Dining Set",
+category:"Dining",
+price:11999,
+oldPrice:14999,
+description:"Dining table with six matching chairs.",
+image:"https://images.unsplash.com/photo-1617806118233-18e1de247200?w=900&auto=format&fit=crop&q=85"
+},
+{
+id:8,
+name:"Modern 4-Seater Dining Set",
+category:"Dining",
+price:7999,
+oldPrice:9999,
+description:"Compact dining set perfect for smaller spaces.",
+image:"https://images.unsplash.com/photo-1604578762246-41134e37f9cc?w=900&auto=format&fit=crop&q=85"
+},
+{
+id:9,
+name:"Solid Wood Dining Table",
+category:"Dining",
+price:6499,
+oldPrice:7999,
+description:"Durable wood dining table with contemporary styling.",
+image:"https://images.unsplash.com/photo-1577140917170-285929fb55b7?w=900&auto=format&fit=crop&q=85"
+},
+
+/* WARDROBES */
+{
+id:10,
+name:"3-Door Modern Wardrobe",
+category:"Wardrobes",
+price:8999,
+oldPrice:10999,
+description:"Spacious wardrobe with shelves and hanging space.",
+image:"https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=900&auto=format&fit=crop&q=85"
+},
+{
+id:11,
+name:"Sliding Door Wardrobe",
+category:"Wardrobes",
+price:12499,
+oldPrice:14999,
+description:"Space-saving sliding doors with a modern finish.",
+image:"https://images.unsplash.com/photo-1595514535215-45c7b6b6c8c8?w=900&auto=format&fit=crop&q=85"
+},
+{
+id:12,
+name:"Double Door Wardrobe",
+category:"Wardrobes",
+price:5999,
+oldPrice:7499,
+description:"Practical bedroom wardrobe with generous storage.",
+image:"https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=900&auto=format&fit=crop&q=85"
+},
+
+/* STUDY */
+{
+id:13,
+name:"Executive Office Desk",
+category:"Study",
+price:4999,
+oldPrice:5999,
+description:"Spacious workstation for professional productivity.",
+image:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=85"
+},
+{
+id:14,
+name:"Study Desk with Drawers",
+category:"Study",
+price:3499,
+oldPrice:4499,
+description:"Functional study desk with built-in storage drawers.",
+image:"https://images.unsplash.com/photo-1518455027002-8b9b7a5e9d1a?w=900&auto=format&fit=crop&q=85"
+},
+{
+id:15,
+name:"Ergonomic Office Chair",
+category:"Study",
+price:2499,
+oldPrice:2999,
+description:"Comfortable adjustable chair for long work sessions.",
+image:"https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=900&auto=format&fit=crop&q=85"
+},
+
+/* STORAGE */
+{
+id:16,
+name:"Modern TV Stand",
+category:"Storage",
+price:3499,
+oldPrice:4499,
+description:"Stylish entertainment unit with shelves and cabinets.",
+image:"https://images.unsplash.com/photo-1593085260707-5377ba37f868?w=900&auto=format&fit=crop&q=85"
+},
+{
+id:17,
+name:"Bookshelf Storage Unit",
+category:"Storage",
+price:2999,
+oldPrice:3999,
+description:"Multi-level shelving for books and decorative items.",
+image:"https://images.unsplash.com/photo-1594620302200-9a762244a156?w=900&auto=format&fit=crop&q=85"
+},
+{
+id:18,
+name:"Living Room Storage Cabinet",
+category:"Storage",
+price:4499,
+oldPrice:5499,
+description:"Practical storage cabinet for your living space.",
+image:"https://images.unsplash.com/photo-1593085260707-5377ba37f868?w=900&auto=format&fit=crop&q=85"
+}
+
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+
+let activeCategory = "All";
+let searchTerm = "";
+let cart = [];
+
+const productGrid = document.getElementById("productGrid");
+const productHeading = document.getElementById("productHeading");
+const searchInput = document.getElementById("searchInput");
+const emptyState = document.getElementById("emptyState");
+const categoryButtons = document.querySelectorAll(".category-card");
+
+/* ============================================================
+   FORMAT CURRENCY
+   ============================================================ */
+
+function money(amount) {
+return "M" + Number(amount).toLocaleString("en-US");
+}
+
+/* ============================================================
+   IMAGE FALLBACK
+   ============================================================ */
+
+function fallbackImage(image, label) {
+return "https://placehold.co/700x500/ece8e2/555?text=" +
+encodeURIComponent(label || "Furniture");
+}
+
+/* ============================================================
+   RENDER PRODUCTS
+   ============================================================ */
+
+function renderProducts() {
+
+const filtered = products.filter(function(product) {
+
+const categoryMatches =
+activeCategory === "All" ||
+product.category === activeCategory;
+
+const searchMatches =
+!searchTerm ||
+(
+product.name.toLowerCase().includes(searchTerm) ||
+product.category.toLowerCase().includes(searchTerm) ||
+product.description.toLowerCase().includes(searchTerm)
+);
+
+return categoryMatches && searchMatches;
+
+});
+
+productGrid.innerHTML = "";
+
+if (!filtered.length) {
+emptyState.classList.remove("d-none");
+return;
+}
+
+emptyState.classList.add("d-none");
+
+filtered.forEach(function(product) {
+
+const card = document.createElement("article");
+card.className = "furniture-product";
+
+card.innerHTML = `
+<div class="product-image">
+<img
+src="${product.image}"
+alt="${product.name}"
+loading="lazy"
+data-product-image="${product.id}">
+<span class="product-category-label">${product.category}</span>
+</div>
+
+<div class="product-details">
+
+<h3>${product.name}</h3>
+
+<p class="product-description">${product.description}</p>
+
+<div>
+<span class="product-price">${money(product.price)}</span>
+<span class="product-old-price">${money(product.oldPrice)}</span>
+</div>
+
+<div class="product-actions">
+
+<button class="btn btn-purple add-to-cart"
+type="button"
+data-id="${product.id}">
+<i class="fa-solid fa-cart-plus me-1"></i>
+Add to Cart
+</button>
+
+<button class="btn btn-outline-dark quick-enquiry"
+type="button"
+data-id="${product.id}">
+<i class="fa-brands fa-whatsapp"></i>
+</button>
+
+</div>
+</div>
+`;
+
+productGrid.appendChild(card);
+
+});
+
+}
+
+/* ============================================================
+   CATEGORY FILTERS
+   ============================================================ */
+
+function selectCategory(category) {
+
+activeCategory = category;
+searchTerm = "";
+searchInput.value = "";
+
+categoryButtons.forEach(function(button) {
+
+button.classList.toggle(
+"active",
+button.dataset.category === category
+);
+
+});
+
+productHeading.textContent =
+category === "All"
+? "Featured Products"
+: category + " Collection";
+
+renderProducts();
+
+}
+
+/* ============================================================
+   CATEGORY BUTTON EVENTS
+   ============================================================ */
+
+categoryButtons.forEach(function(button) {
+
+button.addEventListener("click", function() {
+
+selectCategory(button.dataset.category);
+
+document.getElementById("products").scrollIntoView({
+behavior: "smooth",
+block: "start"
+});
+
+});
+
+});
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+
+searchInput.addEventListener("input", function() {
+
+searchTerm = searchInput.value.trim().toLowerCase();
+
+if (searchTerm) {
+
+activeCategory = "All";
+
+categoryButtons.forEach(function(button) {
+button.classList.toggle(
+"active",
+button.dataset.category === "All"
+);
+});
+
+productHeading.textContent = "Search Results";
+
+}
+
+renderProducts();
+
+});
+
+document.getElementById("searchForm").addEventListener("submit", function(event) {
+event.preventDefault();
+document.getElementById("products").scrollIntoView({
+behavior: "smooth"
+});
+});
+
+/* ============================================================
+   VIEW ALL
+   ============================================================ */
+
+document.getElementById("showAll").addEventListener("click", function() {
+selectCategory("All");
+});
+
+document.getElementById("exploreAll").addEventListener("click", function() {
+selectCategory("All");
+});
+
+document.getElementById("resetFilters").addEventListener("click", function() {
+selectCategory("All");
+});
+
+/* ============================================================
+   CART
+   ============================================================ */
+
+function addToCart(id) {
+
+const product = products.find(function(item) {
+return item.id === Number(id);
+});
+
+if (!product) return;
+
+const existing = cart.find(function(item) {
+return item.id === product.id;
+});
+
+if (existing) {
+existing.quantity++;
+} else {
+cart.push({
+...product,
+quantity: 1
+});
+}
+
+updateCart();
+
+showToast(product.name + " added to cart");
+
+}
+
+function updateCart() {
+
+const badge = document.getElementById("cartBadge");
+const countText = document.getElementById("cartCountText");
+const rows = document.getElementById("cartRows");
+const totalElement = document.getElementById("cartTotal");
+
+const totalQuantity = cart.reduce(function(sum, item) {
+return sum + item.quantity;
+}, 0);
+
+const totalPrice = cart.reduce(function(sum, item) {
+return sum + item.price * item.quantity;
+}, 0);
+
+badge.textContent = totalQuantity;
+countText.textContent = totalQuantity + " item" + (totalQuantity === 1 ? "" : "s");
+totalElement.textContent = "Total: " + money(totalPrice);
+
+rows.innerHTML = "";
+
+if (!cart.length) {
+rows.innerHTML = `
+<div class="text-center py-5">
+<i class="fa-solid fa-cart-shopping fa-3x text-muted mb-3"></i>
+<h5>Your cart is empty</h5>
+<p class="text-muted">Explore our furniture collection and add products.</p>
+<a href="#products" class="btn btn-purple" data-bs-dismiss="modal">
+Continue Shopping
+</a>
+</div>
+`;
+return;
+}
+
+cart.forEach(function(item) {
+
+const row = document.createElement("div");
+row.className = "cart-product-row";
+
+row.innerHTML = `
+<img src="${item.image}" alt="${item.name}">
+
+<div class="cart-product-info">
+<h6>${item.name}</h6>
+<div class="text-muted small">${money(item.price)} each</div>
+
+<div class="cart-quantity mt-2">
+<button type="button" data-cart-action="decrease" data-id="${item.id}">−</button>
+<strong>${item.quantity}</strong>
+<button type="button" data-cart-action="increase" data-id="${item.id}">+</button>
+</div>
+</div>
+
+<div class="text-end">
+<strong>${money(item.price * item.quantity)}</strong>
+<button class="cart-remove d-block mt-2 ms-auto"
+type="button" data-cart-action="remove" data-id="${item.id}">
+<i class="fa-solid fa-trash"></i>
+</button>
+</div>
+`;
+
+rows.appendChild(row);
+
+});
+
+}
+
+/* ============================================================
+   CART BUTTON ACTIONS
+   ============================================================ */
+
+productGrid.addEventListener("click", function(event) {
+
+const addButton = event.target.closest(".add-to-cart");
+const enquiryButton = event.target.closest(".quick-enquiry");
+
+if (addButton) {
+addToCart(addButton.dataset.id);
+}
+
+if (enquiryButton) {
+const product = products.find(function(item) {
+return item.id === Number(enquiryButton.dataset.id);
+});
+
+if (product) {
+enquireProduct(product);
+}
+}
+
+});
+
+document.getElementById("cartRows").addEventListener("click", function(event) {
+
+const button = event.target.closest("[data-cart-action]");
+if (!button) return;
+
+const id = Number(button.dataset.id);
+const item = cart.find(function(product) {
+return product.id === id;
+});
+
+if (!item) return;
+
+const action = button.dataset.cartAction;
+
+if (action === "increase") {
+item.quantity++;
+}
+
+if (action === "decrease") {
+item.quantity--;
+
+if (item.quantity <= 0) {
+cart = cart.filter(function(product) {
+return product.id !== id;
+});
+}
+}
+
+if (action === "remove") {
+cart = cart.filter(function(product) {
+return product.id !== id;
+});
+}
+
+updateCart();
+
+});
+
+/* ============================================================
+   OPEN CART
+   ============================================================ */
+
+document.getElementById("cartOpen").addEventListener("click", function() {
+
+updateCart();
+
+const modal = bootstrap.Modal.getOrCreateInstance(
+document.getElementById("cartModal")
+);
+
+modal.show();
+
+});
+
+/* ============================================================
+   WHATSAPP ENQUIRY
+   ============================================================ */
+
+function enquireProduct(product) {
+
+const message =
+"Hello, I am interested in the following furniture product:\\n\\n" +
+"Product: " + product.name + "\\n" +
+"Category: " + product.category + "\\n" +
+"Price: " + money(product.price) + "\\n\\n" +
+"Please provide more information.";
+
+sendWhatsApp(message);
+
+}
+
+function sendWhatsApp(message) {
+
+if (!STORE_WHATSAPP) {
+alert(
+"Please configure your WhatsApp number in the STORE_WHATSAPP setting at the top of the JavaScript."
+);
+return;
+}
+
+const url =
+"https://wa.me/" +
+STORE_WHATSAPP +
+"?text=" +
+encodeURIComponent(message);
+
+window.open(url, "_blank");
+
+}
+
+/* ============================================================
+   CHECKOUT
+   ============================================================ */
+
+document.getElementById("whatsappCheckout").addEventListener("click", function() {
+
+if (!cart.length) {
+showToast("Your shopping cart is empty.");
+return;
+}
+
+let message = "Hello, I would like to enquire about my furniture order:\\n\\n";
+
+cart.forEach(function(item) {
+
+message +=
+item.name +
+" x " + item.quantity +
+" — " + money(item.price * item.quantity) +
+"\\n";
+
+});
+
+const total = cart.reduce(function(sum, item) {
+return sum + item.price * item.quantity;
+}, 0);
+
+message += "\\nTotal: " + money(total);
+message += "\\n\\nPlease assist me with this order.";
+
+sendWhatsApp(message);
+
+});
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+
+function showToast(message) {
+
+document.getElementById("toastMessage").textContent = message;
+
+const toastElement = document.getElementById("appToast");
+
+const toast = bootstrap.Toast.getOrCreateInstance(toastElement, {
+delay: 2500
+});
+
+toast.show();
+
+}
+
+/* ============================================================
+   BROKEN IMAGE HANDLING
+   ============================================================ */
+
+document.addEventListener("error", function(event) {
+
+const image = event.target;
+
+if (!(image instanceof HTMLImageElement)) return;
+
+if (image.dataset.fallbackApplied === "true") return;
+
+image.dataset.fallbackApplied = "true";
+
+image.src = fallbackImage(
+image,
+image.alt || "Modern Furniture"
+);
+
+}, true);
+
+/* ============================================================
+   FOOTER YEAR
+   ============================================================ */
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+/* ============================================================
+   INITIALIZATION
+   ============================================================ */
+
+renderProducts();
+updateCart();
+
+</script>
+
+</body>
+</html>
